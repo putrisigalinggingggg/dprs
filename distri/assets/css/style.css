@@ -1,0 +1,490 @@
+/* ================================================== */
+/* -- Pengaturan Dasar & Font -- */
+/* ================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+}
+
+/* ================================================== */
+/* -- Layout Utama Dashboard -- */
+/* ================================================== */
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    /* Menggunakan 100vh agar tinggi selalu penuh satu layar */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #001529;
+    color: #fff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    /* Mencegah sidebar menyusut */
+}
+
+.main-content-area {
+    flex-grow: 1;
+    /* Biarkan area konten mengisi sisa ruang */
+    padding: 24px;
+    overflow-y: auto;
+    /* Tambahkan scroll jika konten lebih panjang dari layar */
+    /* HAPUS: display:flex dan height:100% dari sini untuk mencegah tabrakan layout */
+}
+
+/* ================================================== */
+/* -- Komponen Sidebar -- */
+/* ================================================== */
+
+.sidebar .logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #1890ff;
+    color: #fff;
+}
+
+.sidebar .footer-links {
+    margin-top: auto;
+    /* Mendorong link ke bagian bawah */
+}
+
+.sidebar .footer-links a {
+    font-size: 12px;
+    margin-right: 10px;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+}
+
+/* ================================================== */
+/* -- Komponen di Dalam Konten Utama -- */
+/* ================================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.add-new-btn {
+    background-color: #1890ff;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-new-btn:hover {
+    background-color: #40a9ff;
+}
+
+
+.data-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table th {
+    color: #8c8c8c;
+    font-weight: 500;
+    background-color: #fafafa;
+}
+
+.action-btn {
+    width: 70px;
+    height: 33px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    border-color: #1890ff;
+    color: #1890ff;
+}
+
+
+/* ================================================== */
+/* -- Komponen Notifikasi -- */
+/* ================================================== */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification.success {
+    background-color: #52c41a;
+}
+
+.notification.error {
+    background-color: #ff4d4f;
+}
+
+/* -- Style untuk Tombol Logout di Sidebar -- */
+
+.logout-section {
+    margin-top: auto;
+    /* Kunci untuk mendorong tombol ke bawah */
+    padding-top: 20px;
+    /* Jarak dari menu di atasnya */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Garis pemisah tipis */
+}
+
+.logout-link {
+    display: block;
+    background-color: rgba(255, 77, 79, 0.2);
+    /* Warna merah soft */
+    color: #ff7875;
+    /* Warna teks merah */
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.logout-link:hover {
+    background-color: #ff4d4f;
+    /* Warna merah solid saat hover */
+    color: #fff;
+}
+
+/* Style untuk tombol aksi approve/reject */
+.approve-btn,
+.reject-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.approve-btn {
+    background-color: #52c41a;
+    /* Hijau */
+}
+
+.reject-btn {
+    background-color: #f5222d;
+    /* Merah */
+}
+
+/* -- Style untuk Modal -- */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    display: none;
+    /* Awalnya disembunyikan */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.show {
+    display: block;
+    opacity: 1;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 500px;
+    max-width: 90%;
+    z-index: 1050;
+    display: none;
+    /* Awalnya disembunyikan */
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #8c8c8c;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f0f0f0;
+    text-align: right;
+}
+
+/* ================================================== */
+/* -- Style Khusus untuk Form di dalam Modal -- */
+/* ================================================== */
+
+.modal-body .form-group {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    /* Kolom label 120px, sisanya untuk input */
+    align-items: center;
+    gap: 16px;
+    /* Jarak antara label dan input */
+    margin-bottom: 16px;
+}
+
+.modal-body .form-group label {
+    font-weight: 500;
+    text-align: right;
+    /* Membuat label rata kanan */
+    color: #333;
+    padding-right: 10px;
+}
+
+.modal-body .form-group input,
+.modal-body .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.modal-body .form-group input:focus,
+.modal-body .form-group select:focus {
+    border-color: #1890ff;
+    outline: none;
+}
+
+/* -- Style untuk Tombol Aksi Spesifik -- */
+
+/* Tombol Edit */
+.action-btn.edit-btn {
+    background-color: #e6f7ff;
+    color: #1890ff;
+    border-color: #91d5ff;
+}
+
+/* Tombol Hapus */
+.action-btn.delete-btn {
+    background-color: #fff1f0;
+    color: #f5222d;
+    border-color: #ffccc7;
+}
+
+/* Efek hover untuk kedua tombol */
+.action-btn.edit-btn:hover,
+.action-btn.delete-btn:hover {
+    opacity: 0.8;
+}
+
+/* Style untuk status badge */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.status-approved {
+    background-color: #f6ffed;
+    color: #52c41a;
+}
+
+.status-badge.status-pending {
+    background-color: #fffbe6;
+    color: #faad14;
+}
+
+/* TAMBAHKAN INI */
+.status-badge.status-rejected {
+    background-color: #fff1f0;
+    color: #f5222d;
+}
+
+/* -- Style untuk Kartu Statistik -- */
+
+.stats-grid {
+    display: grid;
+    /* Membuat kolom-kolom yang responsif */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    /* Jarak antar kartu */
+}
+
+.stat-card {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card .stat-title {
+    font-size: 14px;
+    color: #8c8c8c;
+    margin: 0 0 8px 0;
+}
+
+.stat-card .stat-value {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+/* -- Style untuk Filter Bar -- */
+
+/* -- Style untuk Filter Bar -- */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #595959;
+}
+
+.filter-group input[type="date"],
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Style untuk warna teks statistik pertumbuhan */
+.stat-value.text-success {
+    color: #52c41a;
+    /* Warna hijau */
+}
+
+.stat-value.text-danger {
+    color: #f5222d;
+    /* Warna merah */
+}
+
+.sidebar nav a i,
+.logout-link i {
+    width: 25px;
+    /* Memberi lebar tetap agar teks sejajar */
+    margin-right: 10px;
+    text-align: center;
+}
